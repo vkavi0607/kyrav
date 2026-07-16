@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050505;
+  --surface: #0B0B0C;
+  --card: #121214;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B3B3B3;
+  --text-muted: #808080;
+  --border: #1F1F23;
+  --accent: #3B82F6;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  color-scheme: dark;
+}
+
+@theme {
+  --color-brand-bg: var(--bg);
+  --color-brand-surface: var(--surface);
+  --color-brand-card: var(--card);
+  --color-brand-primary: var(--text-primary);
+  --color-brand-secondary: var(--text-secondary);
+  --color-brand-muted: var(--text-muted);
+  --color-brand-heading: var(--text-primary);
+  --color-brand-text: var(--text-secondary);
+  --color-brand-border: var(--border);
+  --color-brand-accent: var(--accent);
+  --color-brand-success: var(--success);
+  --color-brand-warning: var(--warning);
+  --color-brand-danger: var(--danger);
+  --font-clash: 'Manrope', sans-serif;
+  --font-satoshi: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, opacity 0.15s ease-out, transform 0.15s ease-out;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-clash), sans-serif;
+  color: var(--color-brand-heading);
+}
+
+/* Custom font utilities */
+.font-num {
+  font-family: var(--font-clash), sans-serif;
+  font-weight: 700;
+}
+
+.small-label {
+  font-family: var(--font-satoshi), sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+button, a, .btn {
+  font-family: var(--font-satoshi), sans-serif;
+  font-weight: 600;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  line-height: 1.8;
+  font-family: var(--font-satoshi), system-ui, sans-serif;
+  position: relative;
+}
+
+/* Shaded premium glow overlay on the background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -50;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.06) 0%, transparent 60%),
+              radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.02) 0%, transparent 40%);
+  opacity: 1;
+}
+
+/* Lenis Custom Smooth Scroll Style */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Premium input focus ring */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-brand-accent) !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Premium gradient card border */
+.gradient-card-border {
+  position: relative;
+  background: var(--color-brand-card);
+  border-radius: 20px;
+  border: 1px solid var(--color-brand-border);
+}
+
+.gradient-card-border:hover {
+  border-color: rgba(59, 130, 246, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+}

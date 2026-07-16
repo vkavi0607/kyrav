@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /inquiry
+
+Sitemap: https://kyrav.com/sitemap.xml
